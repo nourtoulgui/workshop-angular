@@ -1,18 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ConferenceService } from '../../services/conference-service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  links =[
-    { name: 'Accueil' },
-    { name: 'Profil' },
-    { name: 'Conférences' },
-    { name: 'Détail' },
-    { name: 'Amis' },
-    { name: 'Notifications' }
-  ]
+  private conferenceService = inject(ConferenceService);
+
+  get nbConferences(): number {
+    return this.conferenceService.getUpcoming().length;
+  }
 }

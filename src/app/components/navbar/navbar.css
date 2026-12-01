@@ -1,18 +1,46 @@
 .navbar {
-background: white;
-display: flex;
-justify-content: center;
-gap: 12px;
-padding: 14px;
-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  background: white;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
+
 .navbar a {
-color: #173b67;
-text-decoration: none;
-font-weight: bold;
-padding: 9px 16px;
-border-radius: 8px;
+  color: #173b67;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;          /* ← AJOUTÉ : curseur "main" (car pas de href) */
 }
+
 .navbar a:hover {
-background: #eaf2fb;
+  background: #eaf2fb;
+}
+
+/* ← AJOUTÉ : onglet actif en bleu */
+.navbar a.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* ← AJOUTÉ : la pastille avec le nombre de conférences */
+.count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 2px 7px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: white;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* pastille inversée quand l'onglet est actif (sinon bleu sur bleu) */
+.navbar a.active .count {
+  background: white;
+  color: #2563eb;
 }

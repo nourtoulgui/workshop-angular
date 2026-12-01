@@ -1,4 +1,8 @@
 <nav class="navbar">
- @for (item of links ; track item) {
-    <a>{{item.name}}</a>}
+  <a routerLink="conflist" routerLinkActive="active">
+    Conférences <span class="count">{{ nbConferences }}</span>
+  </a>
+  <a routerLink="friends" routerLinkActive="active">Amis</a>
+  <a routerLink="notif" routerLinkActive="active">Notifications</a>
+  <a routerLink="profile" routerLinkActive="active">Profile</a>
 </nav>
