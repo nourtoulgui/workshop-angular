@@ -10,3 +10,55 @@
   margin: 0 0 8px;
   color: #166534;
 }
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  gap: 6px;
+}
+
+label {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+input {
+  padding: 10px 12px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #dc2626;
+}
+
+input.ng-valid.ng-touched {
+  border-color: #16a34a;
+}
+
+.error {
+  color: #dc2626;
+}
+
+button {
+  margin-top: 14px;
+  padding: 11px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.success {
+  color: #166534;
+  font-weight: bold;
+}

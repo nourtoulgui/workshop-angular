@@ -1,4 +1,39 @@
 <section class="inscription">
   <h3>✅ Inscription</h3>
   <p>{{ id() }} - {{ title() }}</p>
+
+  @if (!submitted) {
+    <form [formGroup]="inscriptionForm" (ngSubmit)="onSubmit()">
+
+      <label>Prénom</label>
+      <input type="text" formControlName="firstName" placeholder="Ex : Ahmed" />
+      @if (inscriptionForm.controls.firstName.touched && inscriptionForm.controls.firstName.invalid) {
+        <small class="error">Le prénom est obligatoire (2 caractères minimum).</small>
+      }
+
+      <label>Nom</label>
+      <input type="text" formControlName="name" placeholder="Ex : Ben Ali" />
+      @if (inscriptionForm.controls.name.touched && inscriptionForm.controls.name.invalid) {
+        <small class="error">Le nom est obligatoire (2 caractères minimum).</small>
+      }
+
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="Ex : ahmed@esprit.tn" />
+      @if (inscriptionForm.controls.email.touched && inscriptionForm.controls.email.hasError('required')) {
+        <small class="error">L'email est obligatoire.</small>
+      }
+      @if (inscriptionForm.controls.email.touched && inscriptionForm.controls.email.hasError('email')) {
+        <small class="error">Format d'email invalide.</small>
+      }
+
+      <button type="submit" [disabled]="inscriptionForm.invalid">
+        Valider l'inscription
+      </button>
+    </form>
+  } @else {
+    <p class="success">
+      Merci {{ inscriptionForm.value.firstName }} {{ inscriptionForm.value.name }} !
+      Votre inscription est confirmée. Un email sera envoyé à {{ inscriptionForm.value.email }}.
+    </p>
+  }
 </section>
