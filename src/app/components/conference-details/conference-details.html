@@ -13,13 +13,19 @@
       <p><strong>Date :</strong> {{ conf.date | date: 'yyyy-MM-dd' }}</p>
       <p><strong>Places disponibles :</strong> {{ remainingPlaces(conf) }}</p>
 
-      <button
-        type="button"
-        class="btn"
-        [disabled]="remainingPlaces(conf) === 0"
-        (click)="onRegister()">
-        S'inscrire
-      </button>
+      <div class="actions">
+        <a class="btn btn-grey" [routerLink]="['/inscription', conf.id, conf.title]">
+          s'inscrire
+        </a>
+
+        <button
+          type="button"
+          class="btn btn-blue"
+          [disabled]="remainingPlaces(conf) === 0"
+          (click)="inscrire()">
+          s'inscrire
+        </button>
+      </div>
     } @else {
       <p class="empty">Cliquez sur une conférence pour afficher ses détails.</p>
     }

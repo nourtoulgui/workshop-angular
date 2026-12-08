@@ -56,3 +56,17 @@ h2 { margin-top: 0; color: #173b67; }
   border-color: #93c5fd;
   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.15);
 }
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-grey {
+  background: #e5e7eb;
+  color: #111827;
+  text-decoration: none;
+}
+
+.btn-blue {
+  background: #2563eb;
+}

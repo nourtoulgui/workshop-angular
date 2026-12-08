@@ -1,28 +1,29 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { Conference } from '../../models/conference';
 
 @Component({
   selector: 'app-conference-details',
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   templateUrl: './conference-details.html',
   styleUrl: './conference-details.css',
 })
 export class ConferenceDetails {
-  // REÇOIT la conférence sélectionnée depuis le parent
-  conference = input<Conference | null>(null);
+  private router = inject(Router);
 
-  // ENVOIE un événement au parent quand on clique sur "S'inscrire"
+  conference = input<Conference | null>(null);
   register = output<Conference>();
 
   remainingPlaces(c: Conference): number {
     return c.maxParticipants - c.nbParticipants;
   }
 
-  onRegister(): void {
+  // Bouton bleu : inscription réussie, puis redirection automatique
+  inscrire(): void {
     const c = this.conference();
-    if (c) {
-      this.register.emit(c);
-    }
+    if (!c) return;
+    this.register.emit(c);
+    this.router.navigate(['/conflist/inscription', c.id, c.title]);
   }
 }
